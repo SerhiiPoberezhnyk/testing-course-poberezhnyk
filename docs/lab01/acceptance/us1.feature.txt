@@ -1,0 +1,40 @@
+Feature: Grading and ECTS grade calculation (US-1)
+  As a teacher
+  I want to enter student scores for a course
+  So that the system automatically calculates the ECTS grade
+
+  Scenario Outline: ECTS grade is derived from the total score across boundaries
+    Given the teacher is logged in
+    And student "Ivan Petrenko" is enrolled in the teacher's course "Software Testing"
+    When the teacher enters <score> points for the student
+    Then the student's dashboard shows grade "<grade>"
+    And the change is recorded in the audit log
+
+    Examples:
+      | score | grade |
+      | 0     | Fx    |
+      | 59    | Fx    |
+      | 60    | E     |
+      | 66    | E     |
+      | 67    | D     |
+      | 74    | D     |
+      | 75    | C     |
+      | 81    | C     |
+      | 82    | B     |
+      | 89    | B     |
+      | 90    | A     |
+      | 100   | A     |
+
+  Scenario: Score above the allowed range is rejected
+    Given the teacher is logged in
+    And student "Ivan Petrenko" is enrolled in the teacher's course "Software Testing"
+    When the teacher enters 101 points for the student
+    Then the system rejects the request with a message about the allowed range
+    And the student's grade remains unchanged
+
+  Scenario: Negative score is rejected
+    Given the teacher is logged in
+    And student "Ivan Petrenko" is enrolled in the teacher's course "Software Testing"
+    When the teacher enters -5 points for the student
+    Then the system rejects the request with a message about the allowed range
+    And the student's grade remains unchanged
