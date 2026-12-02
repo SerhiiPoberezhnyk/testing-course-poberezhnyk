@@ -1,0 +1,10 @@
+# Звіт про виконання сценаріїв вебінтерфейсу (Р-25)
+| Правило Р-25 | Роль | Тест | Результат |
+| :--- | :--- | :--- | :--- |
+| Вхід: невідомий токен і вихід | Гість / Адміністратор | `test_ui.py::test_login_invalid_token_and_logout` | *[Пройдено / Дефект #N]* |
+| Права ролей та видимість елементів | Студент / Викладач | `test_ui.py::test_student_role_sees_only_own_card_without_back_button`, `test_teacher_role_visibility_no_add_or_delete_buttons` | *[Пройдено / Дефект #N]* |
+| Таблиця студентів і середній бал | Адміністратор | `test_ui.py::test_students_table_values_and_total` | *[Пройдено / Дефект #N]* |
+| Пошук без урахування регістру та «Нікого не знайдено» | Адміністратор | `test_ui.py::test_search_case_insensitive_partial_and_not_found` | *[Пройдено / Дефект #N]* |
+| Додавання студента (успіх, дублікат email, помилки форми) | Адміністратор | `test_ui.py::test_add_student_success_and_form_reset`, `test_add_student_duplicate_email_keeps_fields`, `test_add_student_invalid_data_keeps_fields` | *[Пройдено / Дефект #N]* |
+| Видалення («Скасувати» і «ОК») | Адміністратор | `test_ui.py::test_delete_student_cancel_sends_no_delete_request`, `test_delete_student_confirm_removes_row_and_updates_total` | *[Пройдено / Дефект #N]* |
+| Картка студента, виставлення оцінки та повернення до списку | Викладач | `test_ui.py::test_teacher_adds_grade_and_list_is_updated_after_returning`, `test_teacher_invalid_grade_shows_alert` | *[Пройдено / Дефект #N]* |

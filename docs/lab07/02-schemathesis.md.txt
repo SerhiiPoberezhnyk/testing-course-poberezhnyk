@@ -1,0 +1,7 @@
+# Результати генерації тестів за схемою OpenAPI (Schemathesis)
+## Команди запуску
+```bash
+uv run schemathesis run [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json) \
+  -H "Authorization: Bearer admin-token" --max-examples 50
+uv run schemathesis run [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json) \
+  -H "Authorization: Bearer teacher-token" --max-examples 50

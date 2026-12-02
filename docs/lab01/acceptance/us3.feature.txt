@@ -1,0 +1,21 @@
+Feature: Viewing own grades as a student (US-3)
+  As a student
+  I want to view my own grades
+  So that I know my current academic performance
+
+  Scenario: Student views existing grades in personal dashboard
+    Given student "Olena Koval" is logged in
+    And "Olena Koval" has grades recorded for "Databases" and "Software Testing"
+    When she opens her personal dashboard
+    Then she sees her scores and ECTS grades for "Databases" and "Software Testing"
+
+  Scenario: Student with no grades yet sees an empty state message
+    Given student "Maksym Tkachenko" is logged in
+    And "Maksym Tkachenko" has no recorded grades yet
+    When he opens his personal dashboard
+    Then he sees a message that no grades have been recorded yet
+
+  Scenario: Unauthenticated user cannot view student grades
+    Given the user is not logged in
+    When the user requests grades for student "Olena Koval"
+    Then the system denies access and prompts for authentication

@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: uv
+    directory: /app
+    schedule:
+      interval: weekly
+    versioning-strategy: lockfile-only
+    groups:
+      dev-tools:
+        dependency-type: development

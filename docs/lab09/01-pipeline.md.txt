@@ -1,0 +1,10 @@
+# Конвеєр CI: рівні тестів, звіти та нічний запуск
+| Завдання | Що перевіряє | `needs` | Тривалість у запуску | Що потрапляє в підсумок і артефакти |
+| :--- | :--- | :--- | :---: | :--- |
+| `lint` | Ruff check, Ruff format, `actionlint` | — | *[хв/с]* | Анотації Ruff та статус перевірок |
+| `sast` | Semgrep (`p/python`, `rules/`) | — | *[хв/с]* | Результати статичного аналізу безпеки |
+| `unit` (`3.12`, `3.14`) | Модульні, API, контракти (`not integration and not e2e`) | `lint` | *[хв/с]* | Підсумок `junit_summary.py`, артефакт `unit-<ver>` з прихованими `.coverage.*` |
+| `integration` | Інтеграційні тести (`-m integration`) | `lint` | *[хв/с]* | Підсумок `junit_summary.py`, артефакт `integration` з `.coverage.integration` |
+| `e2e` | Наскрізні тести Playwright (`-m e2e`) | `lint` | *[хв/с]* | Підсумок `junit_summary.py`, артефакт `e2e`; `playwright-traces` при падінні |
+| `coverage` | Об'єднання покриття, загальний поріг, `retake.py` (100%), `diff-cover` (90%) | `[unit, integration, e2e]` | *[хв/с]* | Таблиця покриття, звіт `diff-cover` для PR, артефакт `coverage-html` (`if: always()`) |
+| `ci-ok` | Агрегація статусів обов'язкових перевірок | `[lint, sast, unit, integration, e2e, coverage]` | *[хв/с]* | Єдиний підсумковий статус для правил гілки `main` |

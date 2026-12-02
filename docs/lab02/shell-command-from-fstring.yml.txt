@@ -1,0 +1,7 @@
+rules:
+  - id: shell-command-from-fstring
+    languages: [python]
+    severity: ERROR
+    message: Виклик subprocess із shell=True та командою, сформованою з f-рядка (CWE-78)
+    patterns:
+      - pattern: subprocess.$FUNC(f"...", ..., shell=True, ...)

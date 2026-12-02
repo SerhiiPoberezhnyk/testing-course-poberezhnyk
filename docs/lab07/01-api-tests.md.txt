@@ -1,0 +1,10 @@
+# Звіт про автоматизовані тести REST API (Р-23)
+| Запит Р-23 | Що перевірено (класи, межі, ролі) | Тести | Результат |
+| :--- | :--- | :--- | :--- |
+| `GET /api/students` | Схема відповіді, середній бал `92.5` для студента `1`, фільтр `group` та невідома група, ролі | `test_students_api.py::test_list_and_known_student_average`, `test_filter_by_group_and_unknown_group`, `test_access.py` | *[Пройдено / Дефект #N]* |
+| `POST /api/students` | Код `201`, заголовок `Location`, схема, межі довжини ПІБ (`0, 1, 50, 51`), email, `null`, відсутнє поле, дублікат email без урахування регістру (`409`) | `test_students_api.py::test_create_and_roundtrip`, `test_name_length_boundaries`, `test_invalid_field_values_return_422`, `test_missing_required_field_returns_422`, `test_email_uniqueness_case_insensitive_on_create_and_update` | *[Пройдено / Дефект #N]* |
+| `GET /api/students/{id}` | Схема, доступ ролей, BOLA/IDOR для чужого студента та `404` для неіснуючого `id` | `test_students_api.py::test_list_and_known_student_average`, `test_access.py` | *[Пройдено / Дефект #N]* |
+| `PUT /api/students/{id}` | Оновлення даних, збереження з власним email, дублікат email (`409`), `404` для неіснуючого студента, доступ ролей | `test_students_api.py::test_email_uniqueness_case_insensitive_on_create_and_update`, `test_update_delete_and_not_found`, `test_access.py` | *[Пройдено / Дефект #N]* |
+| `DELETE /api/students/{id}` | Код `204` без тіла, наступний `GET -> 404`, `404` для неіснуючого `id`, доступ ролей | `test_students_api.py::test_update_delete_and_not_found`, `test_access.py` | *[Пройдено / Дефект #N]* |
+| `POST /api/grades` | Граничні бали (`-1, 0, 1, 100, 101`), межі ECTS (`59/60..89/90`), недопустимі класи, неіснуючий студент (`404`), ролі | `test_grades_api.py::test_post_grade_boundaries_and_ects`, `test_post_grade_invalid_cases`, `test_access.py` | *[Пройдено / Дефект #N]* |
+| `GET /api/students/{id}/grades` | Схема оцінок, порядок виставлення, перерахунок `average`, доступ до своїх/чужих оцінок | `test_grades_api.py::test_grades_list_order_and_student_average`, `test_access.py` | *[Пройдено / Дефект #N]* |

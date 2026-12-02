@@ -1,0 +1,5 @@
+# Розбір відмови за трасуванням Playwright
+* **Команди запуску та перегляду:**
+  ```bash
+  uv run pytest tests/lab08 --runxfail --tracing retain-on-failure
+  uv run playwright show-trace test-results/<тека-тесту>/trace.zip

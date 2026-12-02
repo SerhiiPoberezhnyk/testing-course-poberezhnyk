@@ -1,0 +1,23 @@
+# Розбір знахідок SAST та власні правила Semgrep
+## 1. Аналіз знахідок SAST (`review-preview`)
+| № | Інструмент і правило | Місце | Статус | Обґрунтування і дії |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | `Semgrep` / `python.lang.security.audit.subprocess-shell-true` (або `Ruff S602`) | `app/<файл>:<рядок>` | Справжня вразливість | Виклик `subprocess` із параметром `shell=True` та підстановкою даних через f-рядок дозволяє виконати довільні команди оболонки (CWE-78). Передати аргументи списком без `shell=True` (`shell=False`) та перевіряти вхідні параметри. |
+| 2 | `Ruff S603` / `S607` (або інше правило Semgrep / Ruff `S`) | `app/<файл>:<рядок>` | Справжня вразливість / Прийнятий ризик / Хибне спрацювання | *[Вкажіть фактичну знахідку зі сканування: чому виникає, який статус присвоєно за п. 8.5 лекції та які дії виконано або задокументовано].* |
+| 3 | `Semgrep` / `<ідентифікатор-правила>` (або `Ruff S...`) | `app/<файл>:<рядок>` | Справжня вразливість / Прийнятий ризик / Хибне спрацювання | *[Вкажіть третю фактичну знахідку зі сканування `uvx semgrep scan --config p/python --metrics=off app/` або `uv run ruff check --select S` на `review-preview` та обґрунтуйте статус].* |
+---
+## 2. Перевірка правила аналізу забруднених даних (`rules/input-to-shell.yml`)
+### Текст правила
+```yaml
+rules:
+  - id: input-to-shell
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: Дані, введені користувачем, потрапляють у команду оболонки (CWE-78)
+    pattern-sources:
+      - pattern: input(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: subprocess.run($CMD, ..., shell=True, ...)
+            focus-metavariable: $CMD
